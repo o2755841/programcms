@@ -2,7 +2,7 @@
 
 namespace ElectroForums\ForumBundle\Repository;
 
-use ElectroForums\ForumBundle\Model\Entity\Forum;
+use ElectroForums\ForumBundle\Entity\Forum;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
