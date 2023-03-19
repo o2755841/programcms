@@ -3,12 +3,21 @@
 
 namespace ElectroForums\ThemeBundle\Parser;
 
+use Twig\Environment;
 use Twig\Token;
 use Twig\Error\SyntaxError;
 
 class EFPageTokenParser extends \Twig\TokenParser\AbstractTokenParser
 {
-    public function parse(\Twig\Token $token)
+
+    protected Environment $environment;
+
+    public function __construct(Environment $environment)
+    {
+        $this->environment = $environment;
+    }
+
+    public function parse(Token $token)
     {
         $lineno = $token->getLine();
         $stream = $this->parser->getStream();
@@ -25,7 +34,7 @@ class EFPageTokenParser extends \Twig\TokenParser\AbstractTokenParser
 
         $stream->expect(\Twig\Token::BLOCK_END_TYPE);
 
-        return new \ElectroForums\ThemeBundle\Parser\EFPageNode($pageLayoutName, $body, $lineno, $this->getTag());
+        return new \ElectroForums\ThemeBundle\Node\EFPageNode($this->environment, $pageLayoutName, $body, $lineno, $this->getTag());
     }
 
     public function decidePageEnd(\Twig\Token $token)
