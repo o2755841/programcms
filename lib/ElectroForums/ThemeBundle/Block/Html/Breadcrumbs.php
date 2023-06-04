@@ -9,7 +9,7 @@
 namespace ElectroForums\ThemeBundle\Block\Html;
 
 
-class Breadcrumbs extends \ElectroForums\CoreBundle\View\Element\AbstractBlock
+class Breadcrumbs extends \ElectroForums\CoreBundle\View\Element\Template
 {
 
 }
