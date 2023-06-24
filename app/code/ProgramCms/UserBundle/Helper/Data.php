@@ -8,7 +8,10 @@
 
 namespace ProgramCms\UserBundle\Helper;
 
-
+/**
+ * Class Data
+ * @package ProgramCms\UserBundle\Helper
+ */
 class Data
 {
 
