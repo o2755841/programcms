@@ -9,8 +9,8 @@
 namespace ProgramCms\WebsiteBundle\Model\Website\Form;
 
 use ProgramCms\RouterBundle\Service\Request;
-use ProgramCms\WebsiteBundle\Model\Collection\RootWebsite\Collection;
-use ProgramCms\WebsiteBundle\Repository\WebsiteRootRepository;
+use ProgramCms\WebsiteBundle\Model\Collection\Website\Collection;
+use ProgramCms\WebsiteBundle\Repository\WebsiteRepository;
 
 /**
  * Class DataProvider
@@ -23,25 +23,25 @@ class DataProvider extends \ProgramCms\UiBundle\DataProvider\AbstractDataProvide
      */
     protected Request $request;
     /**
-     * @var WebsiteRootRepository
+     * @var WebsiteRepository
      */
-    protected WebsiteRootRepository $websiteRootRepository;
+    protected WebsiteRepository $websiteRepository;
 
     /**
      * DataProvider constructor.
      * @param Collection $collection
-     * @param WebsiteRootRepository $websiteRootRepository
+     * @param WebsiteRepository $websiteRepository
      * @param Request $request
      */
     public function __construct(
         Collection $collection,
-        WebsiteRootRepository $websiteRootRepository,
+        WebsiteRepository $websiteRepository,
         Request $request
     )
     {
         $this->collection = $collection;
         $this->request = $request;
-        $this->websiteRootRepository = $websiteRootRepository;
+        $this->websiteRepository = $websiteRepository;
     }
 
     /**
@@ -50,8 +50,8 @@ class DataProvider extends \ProgramCms\UiBundle\DataProvider\AbstractDataProvide
     public function getData(): mixed
     {
         if(!empty($this->request->getParam('id'))) {
-            $websiteRootId = $this->request->getParam('id');
-            return $this->websiteRootRepository->findOneBy(['website_root_id' => $websiteRootId]);
+            $websiteId = $this->request->getParam('id');
+            return $this->websiteRepository->findOneBy(['website_id' => $websiteId]);
         }
 
         return parent::getData();
