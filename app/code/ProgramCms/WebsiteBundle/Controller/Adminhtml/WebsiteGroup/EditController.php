@@ -10,10 +10,11 @@ namespace ProgramCms\WebsiteBundle\Controller\Adminhtml\WebsiteGroup;
 
 use ProgramCms\CoreBundle\Controller\Context;
 use ProgramCms\CoreBundle\Model\ObjectManager;
+use ProgramCms\WebsiteBundle\Repository\WebsiteGroupRepository;
 
 /**
  * Class NewRootWebsite
- * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\SystemWebsite
+ * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\WebsiteGroup
  */
 class EditController extends \ProgramCms\CoreBundle\Controller\Controller
 {
@@ -21,6 +22,7 @@ class EditController extends \ProgramCms\CoreBundle\Controller\Controller
      * @var ObjectManager
      */
     protected ObjectManager $objectManager;
+    protected WebsiteGroupRepository $websiteGroupRepository;
 
     /**
      * NewController constructor.
@@ -29,11 +31,13 @@ class EditController extends \ProgramCms\CoreBundle\Controller\Controller
      */
     public function __construct(
         Context $context,
+        WebsiteGroupRepository $websiteGroupRepository,
         ObjectManager $objectManager
     )
     {
         parent::__construct($context);
         $this->objectManager = $objectManager;
+        $this->websiteGroupRepository = $websiteGroupRepository;
     }
 
     /**
@@ -42,8 +46,10 @@ class EditController extends \ProgramCms\CoreBundle\Controller\Controller
     public function execute()
     {
         $pageResult = $this->objectManager->create(\ProgramCms\CoreBundle\View\Result\Page::class);
-
-        $pageResult->getConfig()->getTitle()->set("Edit Website Group");
+        $websiteGroup = $this->websiteGroupRepository->findOneBy(['website_group_id' => $this->getRequest()->getParam('id')]);
+        $pageResult->getConfig()->getTitle()->set(
+            sprintf("Edit Group: %s", $websiteGroup->getWebsiteGroupName())
+        );
         return $pageResult;
     }
 }

@@ -55,14 +55,19 @@ class Groups extends \ProgramCms\UiBundle\Model\Provider\DataSource\Options
     {
         $options = [];
 
-        if(!empty($this->request->getParam('id'))) {
+        if(in_array($this->request->getCurrentRouteName(), ['website_website_edit', 'website_website_new'])
+            && !empty($this->request->getParam('id'))
+        ) {
             $websiteId = $this->request->getParam('id');
             $groups = $this->websiteRepository
                 ->findOneBy(['website_id' => $websiteId])
                 ->getGroups();
-        }else {
+        }else{
             $groups = $this->websiteGroupRepository->findAll();
         }
+        /**
+         * Populate Options
+         */
         foreach($groups as $group) {
             $options[$group->getWebsiteGroupId()] = $group->getWebsiteGroupName();
         }

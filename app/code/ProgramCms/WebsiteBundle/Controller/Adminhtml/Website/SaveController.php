@@ -17,7 +17,7 @@ use ProgramCms\WebsiteBundle\Repository\WebsiteRepository;
 
 /**
  * Class SaveWebsiteRootController
- * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\SystemWebsite
+ * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\Website
  */
 class SaveController extends \ProgramCms\CoreBundle\Controller\Controller
 {
@@ -76,17 +76,18 @@ class SaveController extends \ProgramCms\CoreBundle\Controller\Controller
                 $website = $this->objectManager->create(Website::class);
             }
 
-            // Populate WebsiteRoot Entity
+            // Populate Website Entity
             foreach($formData as $name => $value) {
+                // Default Website
+                if($name === 'default_website_group_id') {
+                    $websiteGroup = $this->websiteGroupRepository->findOneBy(['website_group_id' => $value]);
+                    $website->setDefaultGroup($websiteGroup);
+                    continue;
+                }
                 if($name != 'id') {
                     if($website->hasDataUsingMethod($name)) {
                         $website->setDataUsingMethod($name, $value);
                     }
-                }
-                // Default Website
-                if(isset($formData['default_website_group_id'])) {
-                    $websiteGroup = $this->websiteGroupRepository->findOneBy(['website_group_id' => $formData['default_website_group_id']]);
-                    $website->setDefaultGroup($websiteGroup);
                 }
             }
 
@@ -100,6 +101,6 @@ class SaveController extends \ProgramCms\CoreBundle\Controller\Controller
         }
         // Flash error message
         $this->addFlash('danger', 'Error Saving Website Data, please try again.');
-        return $this->redirectToRoute('adminhtml_config_systemconfig_index');
+        return $this->redirectToRoute('adminhtml_website_website_index');
     }
 }

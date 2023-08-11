@@ -13,7 +13,7 @@ use ProgramCms\CoreBundle\Model\ObjectManager;
 
 /**
  * Class NewRootWebsite
- * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\SystemWebsite
+ * @package ProgramCms\WebsiteBundle\Controller\Adminhtml\Website
  */
 class NewController extends \ProgramCms\CoreBundle\Controller\Controller
 {
@@ -43,7 +43,7 @@ class NewController extends \ProgramCms\CoreBundle\Controller\Controller
     {
         $pageResult = $this->objectManager->create(\ProgramCms\CoreBundle\View\Result\Page::class);
 
-        $pageResult->getConfig()->getTitle()->set("New Root Website");
+        $pageResult->getConfig()->getTitle()->set("New Website");
         return $pageResult;
     }
 }
