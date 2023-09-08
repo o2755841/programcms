@@ -12,10 +12,6 @@ menu:
     groups:
       default:
         actions:
-          posts:
-            label: "Posts"
-            action: 'user_index_index'
-            sortOrder: 1
           categories:
             label: 'Categories'
             action: 'catalog_category_index'

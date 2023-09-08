@@ -14,12 +14,11 @@ namespace ProgramCms\UiBundle\Model\Provider\DataSource;
  */
 class TimeZoneSelector extends Options
 {
-
     /**
      * @return array
      */
     public function getOptionsArray(): array
     {
-        return \DateTimeZone::listIdentifiers();
+        return \Symfony\Component\Intl\Timezones::getNames();
     }
 }
