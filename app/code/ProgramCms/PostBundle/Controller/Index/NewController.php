@@ -57,7 +57,6 @@ class NewController extends Controller
     {
         $categoryId = $this->getRequest()->getParam('category');
         $category = $this->categoryRepository->getById($categoryId);
-        /** @var CategoryEntity $pageResult */
         $pageResult = $this->objectManager->create(Page::class);
         if($category) {
             $pageResult->getConfig()->getTitle()->set($category->getCategoryName());
