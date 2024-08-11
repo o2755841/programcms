@@ -8,13 +8,16 @@
 
 namespace ProgramCms\UserBundle\Controller\Address;
 
-
 use ProgramCms\CoreBundle\Controller\Context;
 use ProgramCms\CoreBundle\Controller\Controller;
 use ProgramCms\CoreBundle\Model\ObjectManager;
 use ProgramCms\CoreBundle\View\Result\Page;
 use ReflectionException;
 
+/**
+ * Class IndexController
+ * @package ProgramCms\UserBundle\Controller\Address
+ */
 class IndexController extends Controller
 {
     /**
@@ -23,7 +26,7 @@ class IndexController extends Controller
     protected ObjectManager $objectManager;
 
     /**
-     * InformationController constructor.
+     * IndexController constructor.
      * @param Context $context
      * @param ObjectManager $objectManager
      */
