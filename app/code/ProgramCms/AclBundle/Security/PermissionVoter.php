@@ -11,6 +11,7 @@ namespace ProgramCms\AclBundle\Security;
 use ProgramCms\AclBundle\Entity\Permission;
 use ProgramCms\AclBundle\Entity\Role;
 use ProgramCms\AdminBundle\Entity\AdminUser;
+use ProgramCms\RouterBundle\Service\Request;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\CacheableVoterInterface;
 
@@ -20,6 +21,22 @@ use Symfony\Component\Security\Core\Authorization\Voter\CacheableVoterInterface;
  */
 class PermissionVoter implements CacheableVoterInterface
 {
+    /**
+     * @var Request
+     */
+    protected Request $request;
+
+    /**
+     * PermissionVoter constructor.
+     * @param Request $request
+     */
+    public function __construct(
+        Request $request
+    )
+    {
+        $this->request = $request;
+    }
+
     /**
      * @param TokenInterface $token
      * @param mixed $subject
@@ -54,6 +71,10 @@ class PermissionVoter implements CacheableVoterInterface
      */
     public function supportsAttribute(string $attribute): bool
     {
+        if($this->request->getCurrentAreaCode() != 'adminhtml') {
+            return false;
+        }
+
         return true;
     }
 
